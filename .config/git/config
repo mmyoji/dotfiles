@@ -13,8 +13,8 @@
   com = commit --verbose
   d   = diff
   dw  = diff --word-diff-regex=. --word-diff=color
-  l   = log --graph
-  lo  = log --oneline
+  l   = log --graph --decorate --all
+  lo  = log --graph --decorate --all --oneline
   pf  = push --force
   ps  = push --set-upstream
   r   = rebase
@@ -22,9 +22,8 @@
   sw  = !git branch | fzf | xargs git switch
   swc = switch --create
 
-  search          = log -p --perl-regexp -S
-  show-conflicted = diff --name-only --diff-filter=U
-  vtree           = log --pretty=oneline --graph --decorate --all
+  conflicted = diff --name-only --diff-filter=U
+  search     = log -p --perl-regexp -S
 
 [commit]
   template = ~/.config/git/commit_template
