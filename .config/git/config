@@ -13,8 +13,8 @@
   com = commit --verbose
   d   = diff
   dw  = diff --word-diff-regex=. --word-diff=color
-  l   = log --graph --decorate --all
-  lo  = log --graph --decorate --all --oneline
+  l   = log --graph --decorate
+  lo  = log --graph --decorate --oneline
   pf  = push --force
   ps  = push --set-upstream
   r   = rebase
