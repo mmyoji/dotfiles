@@ -115,6 +115,19 @@ if executable(tscPath)
   })
 endif
 
+if executable('deno')
+  const denoConfig1 = getcwd() .. '/deno.json'
+  const denoConfig2 = getcwd() .. '/deno.jsonc'
+  if filereadable(denoConfig1) || filereadable(denoConfig2)
+    lspServers->add({
+      name: 'deno',
+      filetype: ['typescript', 'javascript', 'typescriptreact', 'javascriptreact'],
+      path: 'deno',
+      args: ['lsp'],
+    })
+  endif
+endif
+
 const oxlintPath = getcwd() .. '/node_modules/.bin/oxlint'
 if executable(oxlintPath)
   lspServers->add({
