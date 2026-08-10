@@ -103,17 +103,18 @@ const lspOpts = {
 }
 autocmd User LspSetup g:LspOptionsSet(lspOpts)
 
-final lspServers = [
-  # for TypeScript/JavaScript
-  # Ensure 'typescript-language-server' is available in your system $PATH:
-  # e.g., `npm i -g typescript-langauge-server`
-  {
-    name: 'typescriptlang',
+final lspServers: list<dict<any>> = []
+
+const tscPath = getcwd() .. '/node_modules/.bin/tsc'
+if executable(tscPath)
+  lspServers->add({
+    name: 'typescript',
     filetype: ['typescript', 'javascript', 'typescriptreact', 'javascriptreact'],
-    path: 'typescript-language-server',
-    args: ['--stdio'],
-  }
-]
+    path: tscPath,
+    args: ['--lsp', '--stdio'],
+  })
+endif
+
 const oxlintPath = getcwd() .. '/node_modules/.bin/oxlint'
 if executable(oxlintPath)
   lspServers->add({
@@ -126,6 +127,7 @@ if executable(oxlintPath)
     },
   })
 endif
+
 autocmd User LspSetup g:LspAddServer(lspServers)
 
 def OnLspBufferEnabled()
