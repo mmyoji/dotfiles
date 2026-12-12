@@ -35,13 +35,6 @@ fi
 ## direnv ##
 eval "$(direnv hook bash)"
 
-## deno ##
-export DENO_INSTALL="$HOME/.deno"
-export PATH="$DENO_INSTALL/bin:$PATH"
-
-## Golang ##
-export PATH="$PATH:/usr/local/go/bin"
-
 ## Others ##
 export EDITOR=vim
 
