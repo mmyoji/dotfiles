@@ -26,16 +26,17 @@ if [ -d "$HOME/.local/bin" ] ; then
     PATH="$HOME/.local/bin:$PATH"
 fi
 
+if [ -d "$HOME/.profile.d" ]; then
+  for file in "$HOME/.profile.d"/*.sh; do
+    [ -r "$file" ] && source "$file"
+  done
+  unset file
+fi
 
+## Custom config ##
 
-###########################
-### Customize from here ###
-###########################
-
-## direnv ##
 eval "$(direnv hook bash)"
 
-## Others ##
 export EDITOR=vim
 
 # http://excid3.com/blog/how-to-fix-esc-in-your-terminal
