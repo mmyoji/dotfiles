@@ -8,8 +8,10 @@
 #
 #
 # ### Then run this script ###
-# $ curl -sSL -o ./init.sh https://github.com/mmyoji/dotfiles/raw/main/Debian/init.sh
-# $ GIT_VERSION=2.45.2 bash init.sh
+# $ mkdir -p ~/dev && cd ~/dev
+# $ git clone git@github.com:mmyoji/dotfiles.git
+# $ cp ~/dev/dotfiles/Debian/init.sh ~/init.sh
+# $ cd && GIT_VERSION=2.53.0 bash init.sh
 #
 #
 # ### After running script ###

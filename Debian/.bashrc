@@ -139,6 +139,6 @@ if [ -f ~/.git-prompt.sh ]; then
   GIT_PS1_SHOWSTASHSTATE=true
   GIT_PS1_SHOWUPSTREAM=auto
   PROMPT_DIRTRIM=2
-  PS1='\[\033[92m\]\u@(uname -s):\[\033[96m\]\w\[\033[91m\]$(__git_ps1)\[\033[00m\]\n\$ '
+  PS1='\[\033[92m\]\u@$(uname -s):\[\033[96m\]\w\[\033[91m\]$(__git_ps1)\[\033[00m\]\n\$ '
 fi
 
