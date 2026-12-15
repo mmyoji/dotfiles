@@ -129,20 +129,16 @@ fd() {
   cd "$dir"
 }
 
-# git-completion
-gitcmpl_path=$HOME/git-completion.bash
-[ -f $gitcmpl_path ] && source $gitcmpl_path
+[ -f ~/.git-completion.bash ] && source ~/.git-completion.bash
 
-# git-prompt
-gitprpt_path=$HOME/git-prompt.sh
-if [ -f $gitprpt_path ]; then
-  source $gitprpt_path
+if [ -f ~/.git-prompt.sh ]; then
+  source ~/.git-prompt.sh
 
   GIT_PS1_SHOWDIRTYSTATE=true
   GIT_PS1_SHOWUNTRACKEDFILES=true
   GIT_PS1_SHOWSTASHSTATE=true
   GIT_PS1_SHOWUPSTREAM=auto
   PROMPT_DIRTRIM=2
-  PS1='\[\033[92m\]\u@Pengwin:\[\033[96m\]\w\[\033[91m\]$(__git_ps1)\[\033[00m\]\n\$ '
+  PS1='\[\033[92m\]\u@debian:\[\033[96m\]\w\[\033[91m\]$(__git_ps1)\[\033[00m\]\n\$ '
 fi
 

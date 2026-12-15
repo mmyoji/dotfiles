@@ -58,16 +58,10 @@ if [ ! -d "$HOME/dev/dotfiles" ]; then
   git clone git@github.com:mmyoji/dotfiles.git $HOME/dev/dotfiles
 fi
 
-# git-completion #
-if [ ! -e ~/git-completion.bash ]; then
-  curl -sSL -o ~/git-completion.bash \
-    https://raw.githubusercontent.com/git/git/v$GIT_VERSION/contrib/completion/git-completion.bash
-fi
-
-# git-prompt #
-if [ ! -e ~/git-prompt.sh ]; then
-  curl -sSL -o ~/git-prompt.sh \
-    https://raw.githubusercontent.com/git/git/v$GIT_VERSION/contrib/completion/git-prompt.sh
+# git-*sh #
+if [ ! -e ~/.git-completion.bash ]; then
+  curl -sSL -o ~/.git-completion.bash https://raw.githubusercontent.com/git/git/v$GIT_VERSION/contrib/completion/git-completion.bash
+  curl -sSL -o ~/.git-prompt.sh       https://raw.githubusercontent.com/git/git/v$GIT_VERSION/contrib/completion/git-prompt.sh
 fi
 
 # mise #
