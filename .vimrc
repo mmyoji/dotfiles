@@ -72,7 +72,7 @@ legacy Plug 'nathanaelkane/vim-indent-guides'
 legacy Plug 'ntpeters/vim-better-whitespace'
 legacy Plug 'vim-scripts/grep.vim'
 legacy Plug 'tpope/vim-surround'
-legacy Plug 'junegunn/fzf', { 'do': -> fzf#install() }
+legacy Plug 'junegunn/fzf', { 'do': { -> fzf#install() } }
 legacy Plug 'junegunn/fzf.vim'
 legacy Plug 'digitaltoad/vim-pug'
 legacy Plug 'yegappan/lsp'
