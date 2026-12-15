@@ -18,8 +18,6 @@
 # $ cp ~/dev/dotfiles/Debian/.profile ~/.profile
 # $ cp ~/dev/dotfiles/Debian/.bashrc  ~/.bashrc
 #
-# $ ~/.fzf/install
-#
 
 set -eux
 
@@ -40,22 +38,24 @@ sudo apt update -y && sudo apt install -y \
   unzip \
   vim
 
-# dotfiles #
-if [ ! -d "$HOME/dev/dotfiles" ]; then
-  git clone git@github.com:mmyoji/dotfiles.git $HOME/dev/dotfiles
-fi
-
-# fzf #
-if [ ! -d ~/.fzf ]; then
-  git clone https://github.com/junegunn/fzf.git  $HOME/.fzf
-fi
-
-# git #
+# config - git
 if [ ! -d ~/.config/git ]; then
   mkdir -p ~/.config/git
 
   cp $HOME/dev/dotfiles/.config/git/config          ~/.config/git/config
   cp $HOME/dev/dotfiles/.config/git/commit_template ~/.config/git/commit_template
+fi
+
+# config - mise
+if [ ! -d ~/.config/mise ]; then
+  mkdir -p ~/.config/mise
+
+  cp $HOME/dev/dotfiles/.config/mise/config.toml ~/.config/mise/config.toml
+fi
+
+# dotfiles #
+if [ ! -d "$HOME/dev/dotfiles" ]; then
+  git clone git@github.com:mmyoji/dotfiles.git $HOME/dev/dotfiles
 fi
 
 # git-completion #

@@ -115,11 +115,13 @@ if ! shopt -oq posix; then
 fi
 
 
-## fzf ##
-[ -f ~/.fzf.bash ] && source ~/.fzf.bash
+# mise
+eval "$($HOME/.local/bin/mise activate bash)"
+
+# fzf (depends on mise)
+eval "$(fzf --bash)"
 
 # https://github.com/junegunn/fzf/wiki/examples#changing-directory
-# fd - cd to selected directory
 fd() {
   local dir
   dir=$(find ${1:-.} -path '*/\.*' -prune \
@@ -127,13 +129,11 @@ fd() {
   cd "$dir"
 }
 
-
-## git-completion ##
+# git-completion
 gitcmpl_path=$HOME/git-completion.bash
 [ -f $gitcmpl_path ] && source $gitcmpl_path
 
-
-## git-prompt ##
+# git-prompt
 gitprpt_path=$HOME/git-prompt.sh
 if [ -f $gitprpt_path ]; then
   source $gitprpt_path
@@ -146,5 +146,3 @@ if [ -f $gitprpt_path ]; then
   PS1='\[\033[92m\]\u@Pengwin:\[\033[96m\]\w\[\033[91m\]$(__git_ps1)\[\033[00m\]\n\$ '
 fi
 
-# mise
-eval "$($HOME/.local/bin/mise activate bash)"

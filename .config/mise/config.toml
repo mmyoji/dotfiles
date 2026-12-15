@@ -1,0 +1,7 @@
+[tools]
+fzf = "latest"
+node = "26"
+pnpm = "latest"
+
+[settings.self_update]
+auto = true
