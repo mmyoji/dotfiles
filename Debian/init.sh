@@ -20,6 +20,9 @@
 # $ cp ~/dev/dotfiles/Debian/.profile ~/.profile
 # $ cp ~/dev/dotfiles/Debian/.bashrc  ~/.bashrc
 #
+# # Edit user.email
+# $ vi ~/.config/git/config
+#
 
 set -eux
 
