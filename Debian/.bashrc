@@ -90,7 +90,6 @@ fi
 # Aliases
 alias bat="batcat"
 alias dc="docker compose"
-alias dt="deno task"
 alias ll="ls -lav"
 alias pbcopy="iconv -t utf16le | clip.exe"
 
@@ -125,7 +124,7 @@ eval "$(fzf --bash)"
 fd() {
   local dir
   dir=$(find ${1:-.} -path '*/\.*' -prune \
-                  -o -type d -print 2> /dev/null | fzf +m) &&
+                  -o -type d -print 2> /dev/null | fzf +m) && \
   cd "$dir"
 }
 
